@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="indigo"> <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exercise Planner</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="min-h-screen">
+
+    <div class="container mx-auto p-4 md:p-8 max-w-4xl">
+
+        <main id="home-page">
+            <header class="text-center mb-8">
+                <h1 class="text-4xl md:text-5xl font-bold gradient-text">Exercise Planner</h1>
+                <p class="mt-2" style="color: var(--color-text-secondary);">Your daily guide to strength and discipline.</p>
+
+                <div id="theme-switcher" class="mt-6 flex justify-center items-center gap-3">
+                    <span class="text-sm font-medium" style="color: var(--color-text-secondary);">Theme:</span>
+                    <button data-theme="indigo" class="w-6 h-6 rounded-full bg-indigo-500 border-2 border-white/50 shadow-md"></button>
+                    <button data-theme="sunset" class="w-6 h-6 rounded-full bg-orange-500 border-2 border-white/50 shadow-md"></button>
+                    <button data-theme="forest" class="w-6 h-6 rounded-full bg-green-600 border-2 border-white/50 shadow-md"></button>
+                    <button data-theme="crimson" class="w-6 h-6 rounded-full bg-red-600 border-2 border-white/50 shadow-md"></button>
+                    <button data-theme="onyx" class="w-6 h-6 rounded-full bg-gray-800 border-2 border-white/50 shadow-md"></button>
+                </div>
+            </header>
+            <section id="quote-container" class="text-center mb-10 p-6 rounded-xl shadow-sm border"></section>
+            <nav id="day-selector" class="flex flex-col items-center gap-4">
+                 <h2 class="text-2xl font-semibold mb-2">Select a Day</h2>
+                 <div class="flex flex-wrap justify-center gap-3">
+                    <button data-day="monday" class="day-btn w-40 px-4 py-3 rounded-lg font-semibold bg-white text-slate-700 shadow-sm transition-all duration-300 ease-in-out hover:shadow-lg hover:-translate-y-1 flex items-center justify-center">Monday</button>
+                    <button data-day="tuesday" class="day-btn w-40 px-4 py-3 rounded-lg font-semibold bg-white text-slate-700 shadow-sm transition-all duration-300 ease-in-out hover:shadow-lg hover:-translate-y-1 flex items-center justify-center">Tuesday</button>
+                    <button data-day="wednesday" class="day-btn w-40 px-4 py-3 rounded-lg font-semibold bg-white text-slate-700 shadow-sm transition-all duration-300 ease-in-out hover:shadow-lg hover:-translate-y-1 flex items-center justify-center">Wednesday</button>
+                    <button data-day="thursday" class="day-btn w-40 px-4 py-3 rounded-lg font-semibold bg-white text-slate-700 shadow-sm transition-all duration-300 ease-in-out hover:shadow-lg hover:-translate-y-1 flex items-center justify-center">Thursday</button>
+                    <button data-day="friday" class="day-btn w-40 px-4 py-3 rounded-lg font-semibold bg-white text-slate-700 shadow-sm transition-all duration-300 ease-in-out hover:shadow-lg hover:-translate-y-1 flex items-center justify-center">Friday</button>
+                    <button data-day="saturday" class="day-btn w-40 px-4 py-3 rounded-lg font-semibold bg-white text-slate-700 shadow-sm transition-all duration-300 ease-in-out hover:shadow-lg hover:-translate-y-1 flex items-center justify-center">Saturday</button>
+                    <button data-day="sunday" class="day-btn day-btn-rest w-40 px-4 py-3 rounded-lg font-semibold bg-white text-slate-700 shadow-sm transition-all duration-300 ease-in-out hover:shadow-lg hover:-translate-y-1 flex items-center justify-center">Sunday</button>
+                 </div>
+            </nav>
+        </main>
+
+        <main id="exercise-page" class="hidden">
+            <header class="flex items-center justify-between mb-6">
+                <div class="w-24 text-left"><button id="back-btn" class="bg-white text-slate-600 px-4 py-2 rounded-lg shadow-sm hover:bg-slate-100 transition">&larr; Back</button></div>
+                <h2 id="selected-day-title" class="flex-1 text-center text-2xl md:text-3xl font-bold gradient-text">Workout Plan</h2>
+                <div id="edit-btn-wrapper" class="w-24 text-right"><button id="edit-plan-btn" class="bg-white text-slate-600 px-4 py-2 rounded-lg shadow-sm hover:bg-slate-100 transition">Edit Plan</button></div>
+            </header>
+            <div id="exercise-container" class="space-y-4"></div>
+            <div id="completion-message" class="hidden text-center mt-8 p-6 bg-white rounded-xl shadow-lg">
+                <h2 class="text-3xl font-bold text-green-500">🎉 Well Done! 🎉</h2>
+                <p class="text-slate-600 mt-2">You've completed all exercises for the day. Great job!</p>
+            </div>
+        </main>
+    </div>
+
+    <div id="edit-modal" class="hidden fixed inset-0 bg-black bg-opacity-60 flex items-center justify-center p-4 z-50">
+        <div class="bg-slate-50 rounded-xl shadow-2xl w-full max-w-md max-h-[90vh] flex flex-col">
+            <header class="p-4 border-b border-slate-200"><h3 id="edit-modal-title" class="text-xl font-bold text-slate-800">Edit Plan</h3></header>
+            <div id="edit-exercise-list" class="p-4 space-y-3 overflow-y-auto"></div>
+            <footer class="p-4 border-t border-slate-200 mt-auto">
+                <button id="add-exercise-btn" class="w-full mb-3 text-indigo-600 font-semibold py-2 px-4 rounded-lg border-2 border-indigo-500 hover:bg-indigo-500 hover:text-white transition">+ Add New Exercise</button>
+                <div class="flex gap-3">
+                    <button id="cancel-edit-btn" class="w-full bg-white text-slate-600 py-2 px-4 rounded-lg shadow-sm hover:bg-slate-100 transition">Cancel</button>
+                    <button id="save-plan-btn" class="w-full bg-indigo-600 text-white py-2 px-4 rounded-lg shadow-md hover:bg-indigo-700 transition">Save Changes</button>
+                </div>
+            </footer>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,100 @@
+/*
+  This file now controls all the theming for the application using CSS Custom Properties.
+  The theme is changed by setting a `data-theme` attribute on the <html> tag.
+*/
+
+/* --- 1. Theme Variable Definitions --- */
+
+/* Default Theme: Indigo */
+:root {
+  --color-bg-gradient-start: #f8fafc; /* slate-50 */
+  --color-bg-gradient-end: #e0e7ff; /* indigo-100 */
+  --color-text-gradient-start: #4f46e5; /* indigo-600 */
+  --color-text-gradient-end: #7c3aed; /* purple-500 */
+  --color-text-primary: #1e293b; /* slate-800 */
+  --color-text-secondary: #64748b; /* slate-500 */
+  --color-day-btn-hover-bg: #6366f1; /* indigo-500 */
+  --color-day-btn-hover-text: #ffffff;
+  --color-day-btn-rest-hover-bg: #10b981; /* emerald-500 */
+}
+
+[data-theme="sunset"] {
+  --color-bg-gradient-start: #fff7ed; /* orange-50 */
+  --color-bg-gradient-end: #fee2e2; /* red-100 */
+  --color-text-gradient-start: #f97316; /* orange-500 */
+  --color-text-gradient-end: #ef4444; /* red-500 */
+  --color-day-btn-hover-bg: #f97316;
+}
+
+[data-theme="forest"] {
+  --color-bg-gradient-start: #f0fdf4; /* green-50 */
+  --color-bg-gradient-end: #ccfbf1; /* teal-100 */
+  --color-text-gradient-start: #16a34a; /* green-600 */
+  --color-text-gradient-end: #0d9488; /* teal-600 */
+  --color-day-btn-hover-bg: #16a34a;
+}
+
+/* New Theme: Crimson */
+[data-theme="crimson"] {
+  --color-bg-gradient-start: #fff1f2; /* rose-50 */
+  --color-bg-gradient-end: #fee2e2; /* red-100 */
+  --color-text-gradient-start: #ef4444; /* red-500 */
+  --color-text-gradient-end: #b91c1c; /* red-700 */
+  --color-day-btn-hover-bg: #ef4444;
+}
+
+/* Dark Mode Theme: Onyx */
+[data-theme="onyx"] {
+  --color-bg-gradient-start: #1f2937; /* gray-800 */
+  --color-bg-gradient-end: #000000; /* black */
+  --color-text-gradient-start: #818cf8; /* indigo-400 */
+  --color-text-gradient-end: #c084fc; /* purple-400 */
+  --color-text-primary: #e5e7eb; /* gray-200 */
+  --color-text-secondary: #9ca3af; /* gray-400 */
+  --color-day-btn-hover-bg: #818cf8;
+  --color-day-btn-hover-text: #1f2937;
+  --color-day-btn-rest-hover-bg: #34d399; /* emerald-400 */
+}
+
+
+/* --- 2. Applying Variables to Elements --- */
+
+body {
+    font-family: 'Poppins', sans-serif;
+    /* We apply the theme background here */
+    background-image: linear-gradient(to bottom right, var(--color-bg-gradient-start), var(--color-bg-gradient-end));
+    color: var(--color-text-primary);
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.gradient-text {
+    background-image: linear-gradient(to right, var(--color-text-gradient-start), var(--color-text-gradient-end));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.day-btn:hover {
+    background-color: var(--color-day-btn-hover-bg);
+    color: var(--color-day-btn-hover-text);
+}
+
+.day-btn-rest:hover {
+    background-color: var(--color-day-btn-rest-hover-bg);
+}
+
+/* Forcing quote container to adapt to dark mode */
+[data-theme="onyx"] #quote-container {
+    background-color: rgba(255, 255, 255, 0.05);
+    border-color: #374151; /* gray-700 */
+}
+
+/* Animation for exercise cards appearing */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.exercise-card {
+    animation: fadeIn 0.5s ease-out forwards;
+}
